@@ -1,8 +1,4 @@
-enum OrderStatus {
-  pending,
-  shipped,
-  delivered,
-}
+enum OrderStatus { pending, shipped, delivered }
 
 void main() {
   OrderStatus status = OrderStatus.shipped;

@@ -7,18 +7,18 @@ void main(){
 
   for(int i=0; i<marks.length;i++){
   if(marks[i]<50){
-    print("Grade: $grades[3]");
+    print("Grade: ${grades[3]}");
     f++;
   }else if(marks[i]>=50 && marks[i]<=60){
-    print("Grade: $grades[2]");
+    print("Grade: ${grades[2]}");
     c++;
   }
   else if(marks[i]>=60 && marks[i]<=70){
-    print("Grade: $grades[1]");
+    print("Grade: ${grades[1]}");
     b++;
   }
   else{
-    print("Grade: $grades[0]");
+    print("Grade: ${grades[0]}");
     a++;
   }
   }

@@ -1,15 +1,16 @@
 //Create a function that validates a password based on simple rules.
 import "dart:io";
-void main(){
+
+void main() {
   print("enter password");
-  int pass=int.tryParse(stdin.readLineSync() ?? '') ?? 0;
+  String pass = stdin.readLineSync() ?? '';
   validate(pass);
 }
 
-void validate(int pass){
-  if(pass==1234){
-    print("Login Successful");
-  }else{
-    print("login failed");
+void validate(String pass) {
+  if (!(pass.trim().length < 2) && pass.contains("@")) {
+    print("Strong Password");
+  } else {
+    print("Weak Password");
   }
 }

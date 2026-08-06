@@ -11,7 +11,7 @@ void main(){
     if(i==1){
       print("addition: ${add(n1,n2)}");
     }
-    else if(i==1){
+    else if(i==2){
       print("subtraction: ${sub(n1,n2)}");
     }
   }
