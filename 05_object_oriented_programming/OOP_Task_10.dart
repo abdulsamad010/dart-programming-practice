@@ -16,34 +16,35 @@ void main() {
   order3.pM.pay(order3.amount);
 }
 
-abstract class PaymentMethod{
+abstract class PaymentMethod {
   void pay(double amount);
 }
 
-class JC extends PaymentMethod{
-void pay(double amount){
+class JC extends PaymentMethod {
+  void pay(double amount) {
     print("Payment done using JazzCash: amount: $amount, amount charged: 0 rs");
-}
-}
-
-class EP extends PaymentMethod{
-void pay(double amount){
-  print("Payment done using EasyPisa: amount: $amount, amount charged: 0 rs");
-
-}
+  }
 }
 
-class CC extends PaymentMethod{
-  void pay(double amount){
+class EP extends PaymentMethod {
+  void pay(double amount) {
+    print("Payment done using EasyPisa: amount: $amount, amount charged: 0 rs");
+  }
+}
+
+class CC extends PaymentMethod {
+  void pay(double amount) {
     double fee = amount * 2.5 / 100;
     double finalAmount = amount + fee;
-    print("Payment done using CreditCard: amount: $amount, fee: $fee rs, Final Amount Charged: $finalAmount rs");
-}
+    print(
+      "Payment done using CreditCard: amount: $amount, fee: $fee rs, Final Amount Charged: $finalAmount rs",
+    );
+  }
 }
 
-class Order{
+class Order {
   int oId;
   double amount;
   PaymentMethod pM;
-  Order(this.oId,this.amount,this.pM);
+  Order(this.oId, this.amount, this.pM);
 }

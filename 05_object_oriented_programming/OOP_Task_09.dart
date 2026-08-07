@@ -7,26 +7,26 @@ void main() {
   print(pat.medHis);
 }
 
-class Person{
+class Person {
   String name;
   int age;
-  Person(this.name,this.age);
+  Person(this.name, this.age);
 }
 
-class Doctor extends Person{
+class Doctor extends Person {
   String spec;
-  Doctor(this.spec,super.name,super.age);
+  Doctor(this.spec, super.name, super.age);
 
-  void consult(Patient p){
-p.addRecord("Patient consulted by Dr. $name");
+  void consult(Patient p) {
+    p.addRecord("Patient consulted by Dr. $name");
   }
 }
 
-class Patient extends Person{
+class Patient extends Person {
   List<String> medHis;
-  Patient(this.medHis,super.name,super.age);
+  Patient(this.medHis, super.name, super.age);
 
-  void addRecord(String record){
-medHis.add(record);
+  void addRecord(String record) {
+    medHis.add(record);
   }
 }

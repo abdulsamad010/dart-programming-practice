@@ -7,53 +7,53 @@ void main() {
   shelter.feedAll();
 }
 
-class Animal{
-  var name,age;
-  Animal(this.name,this.age);
-  void makeSound(){
+class Animal {
+  var name, age;
+  Animal(this.name, this.age);
+  void makeSound() {
     print("make Sound");
   }
 }
 
-class Mammal extends Animal{
+class Mammal extends Animal {
   String furColor;
-  Mammal(this.furColor,super.name,super.age);
+  Mammal(this.furColor, super.name, super.age);
   void printColor() {
     print("Mammal has fur color: $furColor");
   }
 }
 
-class Dog extends Mammal{
+class Dog extends Mammal {
   String breed;
-  Dog(this.breed,super.furColor,super.name,super.age);
+  Dog(this.breed, super.furColor, super.name, super.age);
   @override
   void makeSound() {
     print("Dog make sound: $breed");
   }
 }
 
-class Cat extends Mammal{
+class Cat extends Mammal {
   String isIndoor;
-  Cat(this.isIndoor,super.furColor,super.name,super.age);
+  Cat(this.isIndoor, super.furColor, super.name, super.age);
   @override
   void makeSound() {
     print("Cat make sound: $isIndoor");
   }
 }
 
-class Bird extends Animal{
+class Bird extends Animal {
   int wingSpan;
-  Bird(this.wingSpan,super.name,super.age);
+  Bird(this.wingSpan, super.name, super.age);
   @override
   void makeSound() {
     print("Bird make sound: $wingSpan");
   }
 }
 
-class Shelter{
-  List<Animal> a=[];
+class Shelter {
+  List<Animal> a = [];
   Shelter(this.a);
-  void feedAll(){
+  void feedAll() {
     for (int i = 0; i < a.length; i++) {
       a[i].makeSound();
     }

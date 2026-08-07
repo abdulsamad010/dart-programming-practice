@@ -7,16 +7,11 @@ void main() {
   print("New Student: ${s2.name}, ${s2.rollNo}, ${s2.dept}, ${s2.cgpa}");
 }
 
-class StudentRecord{
-  final name,rollNo,dept,cgpa;
-  const StudentRecord(this.name,this.rollNo,this.dept,this.cgpa);
+class StudentRecord {
+  final name, rollNo, dept, cgpa;
+  const StudentRecord(this.name, this.rollNo, this.dept, this.cgpa);
 
-  StudentRecord copyWith(String department){
-    return StudentRecord(
-      this.name,
-      this.rollNo,
-       department,
-      this.cgpa,
-    );
+  StudentRecord copyWith(String department) {
+    return StudentRecord(this.name, this.rollNo, department, this.cgpa);
   }
 }

@@ -5,7 +5,9 @@ void main() {
   Library l = Library();
   while (i != 0) {
     print("Library Book Management System");
-    print("1 to add, 2 to find book, 3 to list avalible books, 4 to borrow book, 5 to return book, 0 to exit");
+    print(
+      "1 to add, 2 to find book, 3 to list avalible books, 4 to borrow book, 5 to return book, 0 to exit",
+    );
 
     print("Enter");
     i = int.tryParse(stdin.readLineSync() ?? '') ?? 0;
@@ -18,7 +20,7 @@ void main() {
       print("Enter isbn in numbers");
       int isbn = int.tryParse(stdin.readLineSync() ?? '') ?? 0;
 
-      l.addBook(title, author, isbn, true); 
+      l.addBook(title, author, isbn, true);
     } else if (i == 2) {
       print("Enter isbn in numbers");
       var isbn = int.tryParse(stdin.readLineSync() ?? '') ?? 0;
@@ -47,8 +49,8 @@ class Book {
   }
 
   bool getBookAvailability() {
-  return _isAvailable;
-}
+    return _isAvailable;
+  }
 
   int getBookIsbn() {
     return _isbn;
@@ -94,7 +96,7 @@ class Library {
     for (int i = 0; i < books.length; i++) {
       if (books[i].getBookIsbn() == isbn) {
         print("Book Found:");
-        print("${books[i].getBook()}"); 
+        print("${books[i].getBook()}");
         j = true;
       }
     }
@@ -111,8 +113,8 @@ class Library {
       return;
     }
     for (int i = 0; i < books.length; i++) {
-      if(books[i].getBookAvailability()==true){
-      print("${books[i].getBook()}");
+      if (books[i].getBookAvailability() == true) {
+        print("${books[i].getBook()}");
       }
     }
   }
@@ -121,25 +123,25 @@ class Library {
     bool found = false;
     for (int i = 0; i < books.length; i++) {
       if (books[i].getBookIsbn() == isbn) {
-        books[i].setBorrowBook(); 
+        books[i].setBorrowBook();
         found = true;
       }
     }
     if (!found) {
-  print("Book not found");
-}
+      print("Book not found");
+    }
   }
 
   void returnBook(isbn) {
     bool found = false;
     for (int i = 0; i < books.length; i++) {
       if (books[i].getBookIsbn() == isbn) {
-        books[i].setReturnBook(); 
+        books[i].setReturnBook();
         found = true;
       }
     }
     if (!found) {
-  print("Book not found");
-}
+      print("Book not found");
+    }
   }
 }

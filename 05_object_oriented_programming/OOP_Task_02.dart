@@ -16,7 +16,9 @@ void main() {
   }
 
   while (i != 0) {
-    print("1 to deposit, 2 to withdraw, 3 to calculate interest, 4 to show balance, 5 to show history, 0 to exit");
+    print(
+      "1 to deposit, 2 to withdraw, 3 to calculate interest, 4 to show balance, 5 to show history, 0 to exit",
+    );
     print("Enter choice:");
     i = int.tryParse(stdin.readLineSync() ?? '') ?? 0;
 

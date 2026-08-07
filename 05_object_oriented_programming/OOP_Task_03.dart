@@ -10,39 +10,39 @@ void main() {
   payroll.printAllSalaries();
 }
 
-abstract class Employee{
+abstract class Employee {
   String name;
   int id;
 
-  Employee(this.name,this.id);
-  
+  Employee(this.name, this.id);
+
   void calculateSalery();
 }
 
-class FullTimeEmployee extends Employee{
+class FullTimeEmployee extends Employee {
   int salery;
   FullTimeEmployee(super.name, super.id, this.salery);
-  
+
   @override
   void calculateSalery() {
     print("total salery: $salery");
   }
 }
 
-class PartTimeEmployee extends Employee{
+class PartTimeEmployee extends Employee {
   int hoursWorked;
   PartTimeEmployee(super.name, super.id, this.hoursWorked);
-  int hourlyRate=1000;
-  
+  int hourlyRate = 1000;
+
   @override
   void calculateSalery() {
-    int salery=hourlyRate*hoursWorked;
+    int salery = hourlyRate * hoursWorked;
     print("total Salery: $salery");
   }
 }
 
-class PayrollSystem{
-  List<Employee> emp=[];
+class PayrollSystem {
+  List<Employee> emp = [];
 
   void addFullTimeEmp(String name, int id, int salery) {
     emp.add(FullTimeEmployee(name, id, salery));
@@ -52,8 +52,8 @@ class PayrollSystem{
     emp.add(PartTimeEmployee(name, id, hoursWorked));
   }
 
-  void printAllSalaries(){
-    for(int i=0;i<emp.length;i++){
+  void printAllSalaries() {
+    for (int i = 0; i < emp.length; i++) {
       emp[i].calculateSalery();
     }
   }
