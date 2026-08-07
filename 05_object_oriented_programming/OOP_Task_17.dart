@@ -2,9 +2,9 @@ void main() {
   BankCard card = BankCard(123456, 50000, 1122);
   Atm atm = Atm();
 
-  atm.checkBal(card);
-  atm.Deposit(card, 10000);
-  atm.widraw(card, 15000);
+  atm.checkBal(card, 1122);
+  atm.deposit(card, 1122, 10000);
+  atm.widraw(card, 1122, 15000);
   atm.changePin(3344, 1122, card);
 }
 
@@ -38,11 +38,19 @@ class BankCard {
 }
 
 class Atm {
-  void checkBal(BankCard b) {
+  void checkBal(BankCard b, int pin) {
+    if (pin != b.getPin()) {
+      print("Incorrect PIN");
+      return;
+    }
     print("balance: ${b.getBal()}");
   }
 
-  void widraw(BankCard b, int amount) {
+  void widraw(BankCard b, int pin, int amount) {
+    if (pin != b.getPin()) {
+      print("Incorrect PIN");
+      return;
+    }
     if (amount <= b.getBal() && amount <= 25000) {
       b.setBalDec(amount);
     } else if (amount > 25000) {
@@ -54,7 +62,11 @@ class Atm {
     }
   }
 
-  void Deposit(BankCard b, int amount) {
+  void deposit(BankCard b, int pin, int amount) {
+    if (pin != b.getPin()) {
+      print("Incorrect PIN");
+      return;
+    }
     b.setBalInc(amount);
   }
 

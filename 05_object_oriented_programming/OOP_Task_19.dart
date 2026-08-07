@@ -6,6 +6,7 @@ void main() {
   BookingSystem system = BookingSystem();
 
   system.bT(b);
+  print("Final Price: Rs. ${b.calculateFinalPrice()}");
   system.cT(b);
 }
 
@@ -30,6 +31,17 @@ class Booking {
   Flight f;
   Passenger p;
   Booking(this.bId, this.sClass, this.f, this.p);
+
+  int calculateFinalPrice() {
+    switch (sClass) {
+      case SeatClass.economy:
+        return f.price;
+      case SeatClass.business:
+        return f.price * 2;
+      case SeatClass.first:
+        return f.price * 3;
+    }
+  }
 }
 
 class BookingSystem {
